@@ -1,6 +1,8 @@
-# Config File
+# Config file
 
 ```yml
+# use ${...} to load predefined values.
+
 pluginRoot: ${appRoot}/plugins #path to search plugins, default ${appRoot}/plugins.
 backlog: ~ #bind backlog, default `SocketOptionName.MaxConnections`.
 logLevel: 2 #log level, 0-6 OR string value of `Microsoft.Extensions.Logging.LogLevel`, default `Debug` for release build, `Information` for debug build.
@@ -20,3 +22,7 @@ client: # client only
 
 # other configurations.....
 ```
+
+# Predefined values
+- `appRoot` = `AppContext.BaseDirectory`, root of the execution, no tailing '/'
+- `configRoot`, directory which contains config file, no tailing '/', eg. for `shark -c /a/b/c/configA.yml`, `configRoot` = `/a/b/c`
